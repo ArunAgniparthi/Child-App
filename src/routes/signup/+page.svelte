@@ -3,7 +3,7 @@
     import {createUserWithEmailAndPassword,signInWithPopup} from "firebase/auth";
     import {goto} from "$app/navigation";
 
-    let username="";
+    let userName="";
     let email="";
     let password="";
     let errorMessage="";
@@ -16,7 +16,7 @@
         try{
             const userCredential=await createUserWithEmailAndPassword(auth,email,password);
             console.log("SignUp Successful",userCredential.user);
-            goto("/login");
+            goto("/dashboard");
         }catch(error:any){
             errorMessage=error.message;
             console.error("Failed to Signup",error);
@@ -29,7 +29,7 @@
         try {
             const google=await signInWithPopup(auth,googleProvider);
             console.log("Google SignUp Successful",google.user);
-            goto("/login");
+            goto("/dashboard");
         } catch (error:any) {
             errorMessage=error.message;
             console.error("Google SignUp error",error);
@@ -45,14 +45,14 @@
         <a href="/login" class="hover:text-yellow-300">Login</a>
     </div>  
 </nav>
-<div class="flex justify-center h-screen items-center bg-cover bg-center" style="background-image: url('https://images3.alphacoders.com/686/686172.jpg');">
+<div class="flex justify-center h-screen items-center bg-cover bg-center" style="background-image: url('https://images8.alphacoders.com/134/1349281.png');">
     <div class="bg-white/50 border rounded-xl p-8 shadow-lg w-full max-w-lg">
         <h1 class="text-2xl font-bold text-center mb-6">Create an Account</h1>
         <form class="space-y-4" on:submit={handleSignup}>
             <input
             type="text"
             placeholder="Username"
-            bind:value={username}
+            bind:value={userName}
             class="w-full rounded-xl"
             />
             <input
@@ -69,13 +69,11 @@
             />
             <button class="w-full rounded-xl border hover:bg-green-600 font-medium py-3" >SignUp</button>
         </form>
+        
         <p class="mt-3 text-center font-medium">Or</p>
 
-        <button 
-        on:click={handleGoogleSignup}
-        class="mt-3 border w-full bg-blue-500 rounded-xl hover:bg-red-500 font-medium py-3">
-            Signin with Google
-        </button>
+        <button on:click={handleGoogleSignup} class="mt-3 border w-full bg-blue-500 rounded-xl hover:bg-red-500 font-medium py-3">SignIn with Google</button>
+
         {#if errorMessage}
         <p class="font-medium text-red-500 text-center">{errorMessage}</p>
         {/if}

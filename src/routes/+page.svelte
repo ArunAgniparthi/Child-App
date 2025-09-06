@@ -8,7 +8,7 @@
 </nav>
     <!--BackGroud & Welcome-->
     <div 
-    class="flex justify-center items-start h-screen bg-center bg-cover pt-18"
-    style="background-image: url('https://images8.alphacoders.com/548/548142.jpg');">
-    <h2 class="font-extrabold text-5xl text-red-500 drop-shadow-5xl"> Welcome to Pokemon World</h2>
+    class="flex justify-center items-start h-screen bg-center bg-cover pt-50"
+    style="background-image: url('https://images6.alphacoders.com/135/1351901.png');">
+    <h2 class="font-extrabold text-5xl text-black-500 drop-shadow-5xl"> Welcome to Pokemon World</h2>
     </div> 

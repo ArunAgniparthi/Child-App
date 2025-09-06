@@ -29,6 +29,7 @@
             const provider=new GoogleAuthProvider();
             const result=await signInWithPopup(auth,provider);
             console.log("Signin successful",result.user);
+            goto("/dashboard");
         } catch (error:any) {
             errorMessage=error.message;
             console.log("Failed",error);
@@ -56,7 +57,7 @@
         <a href="/signup" class="hover:yello-300 ">Sign Up</a>
     </div>
 </nav>
-<div class="flex justify-center bg-cover bg-center items-center h-screen" style="background-image: url('https://images3.alphacoders.com/686/686172.jpg');">
+<div class="flex justify-center bg-cover bg-center items-center min-h-screen" style="background-image: url('https://images8.alphacoders.com/134/1349281.png');">
     <div class="bg-white/50 border rounded-xl p-8 max-w-lg w-full">
         <h1 class="text-2xl text-center font-bold mb-6">Login</h1>
         <form class="space-y-4" on:submit={handlemaillogin}>
@@ -72,14 +73,14 @@
             bind:value={password}
             class="w-full rounded-xl"
             />
-            <button class="w-full border rounded-xl hover:bg-green-500 py-2">Sign In</button>
+            <button  class="w-full border rounded-xl hover:bg-green-500 py-2">Login In</button>
         </form>
 
         <p class="mt-3 font-medium text-center">or</p>
 
-        <button class="w-full border rounded-xl hover:bg-red-500 bg-blue-300 py-2 mt-3" on:click={handleGoogleSignin}>SignIn with Google</button>
+        <button class="w-full border rounded-xl hover:bg-gray-500 bg-blue-300 py-2 mt-3" on:click={handleGoogleSignin}>SignIn with Google</button>
 
-        <button class="mt-3 text-blue-800 text-sm hover:underline" on:click={handleForgotPass}>Forgot Password?</button>
+        <button class="mt-3 text-blue-500 text-md hover:underline" on:click={handleForgotPass}>Forgot Password?</button>
 
         {#if successMessage}
         <p class="text-center text-green-600 text-medium">{successMessage}</p>
@@ -90,7 +91,7 @@
         {/if}
 
         <p class="mt-3 test-start">You dont an have account?
-            <a href="/signup" class="text-red-500">SignUp</a>
+            <a href="/signup" class="text-red-500 hover:underline">SignUp</a>
         </p>
     </div>
 </div>
